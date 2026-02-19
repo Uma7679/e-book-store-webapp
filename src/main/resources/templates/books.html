@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>List of Books</title>
+        <link th:replace="components/bootstrap::font"/>
+    <link rel="stylesheet" th:href="@{/static/css/books.css}">
+    <link rel="stylesheet" th:href="@{/static/css/navbar.css}">
+</head>
+<body>
+
+<div th:replace="components/navbar::navbar"></div>
+
+<div style="text-align: center;">
+    <p style="font-size: 20px;">Our <br> <span style="font-size: 47px;">BOOKSTORE</span></p>
+</div>
+
+<div class="outersection">
+
+    <form th:action="@{/books}" method="get">
+        <div class="filter-section" style="font-size: 14px;">
+            <h1 style="font-size: 25px;">Filter by</h1>
+            <input type="search">
+            <hr>
+            <div>
+                <h2>Languages</h2>
+                <ul th:each="language : ${languages}">
+                    <li style="list-style-type: none">
+                        <input type="checkbox"
+                               th:checked="${selectedLanguages != null and selectedLanguages.contains(language)}"
+                               th:id="${language}"
+                               name="languages" th:value="${language}">
+                        <label th:text="${language}" th:for="${language}"></label>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h2>Book Type</h2>
+                <ul th:each="booktype : ${booktypes}">
+                    <li style="list-style-type: none">
+                        <input type="checkbox"
+                               th:checked="${selectedBooktypes != null and selectedBooktypes.contains(booktype)}"
+                               th:id="${booktype}"
+                               name="booktypes" th:value="${booktype}">
+                        <label th:text="${booktype}" th:for="${booktype}"></label>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <input type="submit" value="Apply Filter">
+            </div>
+        </div>
+    </form>
+
+    <div class="cardcontainer">
+        <p style="font-size: 20px; font-weight: bold;">All Products</p><br>
+        <div class="cardcontainer1">
+            <div class="card" th:each="book : ${booksPage}">
+                <a th:href="@{|/book/${book.name}|}">
+<!--                    <img th:src="@{/static/images/book1im.jpeg}" alt="Avatar" style="width:100%">-->
+                    <img th:src="@{'/static/images/bookImg/' + ${book.bookImageName} + '.jpeg'}" alt="Book Image" style="width: 100%;" />
+                    <div class="info">
+                        <p th:text="${book.name}">Architect & Engineer</p>
+                        <p th:text="${book.author}"><b></b></p>
+                        <p th:text="${book.price}"></p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!--<div style="display: flex; align-items: center; justify-content: center; margin: 20px">-->
+<!--    <ul style="list-style-type: none; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr">-->
+<!--        <li style="padding: 10px; text-align: center; border-style: solid;"><a>Previous</a></li>-->
+<!--        <li th:classappend="${currentPage==i-1?'active':''}" th:each="i : ${#numbers.sequence(1,totalPages)}"-->
+<!--            style="padding: 10px; text-align: center; border-style: solid; border-left-style: none"-->
+<!--        ><a th:href="${pageUrl + page}${i}"><span th:text="${i}"></span></a></li>-->
+<!--        <li style="padding: 10px; text-align: center; border-style: solid; border-left-style: none"><a>Next</a></li>-->
+<!--    </ul>-->
+<!--</div>-->
+
+<div style="display: flex; align-items: center; justify-content: center; margin: 20px">
+    <ul style="list-style-type: none; display: flex; gap: 5px; padding: 0">
+
+        <!-- Previous Button -->
+        <li style="padding: 10px; text-align: center; border: 1px solid;"
+            th:classappend="${currentPage == 0} ? 'disabled' : ''">
+            <a th:if="${currentPage > 0}" th:href="@{${pageUrl}(page=${currentPage - 1})}">Previous</a>
+            <span th:unless="${currentPage > 0}">Previous</span>
+        </li>
+
+        <!-- Page Numbers -->
+        <li th:each="i : ${#numbers.sequence(1, totalPages)}"
+            th:classappend="${currentPage == i-1} ? 'active' : ''"
+            style="padding: 10px; text-align: center; border: 1px solid;">
+            <a th:href="@{${pageUrl}(page=${i - 1})}" th:text="${i}"></a>
+        </li>
+
+        <!-- Next Button -->
+        <li style="padding: 10px; text-align: center; border: 1px solid;"
+            th:classappend="${currentPage == totalPages - 1} ? 'disabled' : ''">
+            <a th:if="${currentPage < totalPages - 1}" th:href="@{${pageUrl}(page=${currentPage + 1})}">Next</a>
+            <span th:unless="${currentPage < totalPages - 1}">Next</span>
+        </li>
+    </ul>
+</div>
+
+
+
+<div th:replace="components/navbar::footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+<!--    <link th:replace="~{components/bootstrap:: font}"/>-->
+    <link rel="stylesheet" th:href="@{/static/css/about.css}">
+    <link rel="stylesheet" th:href="@{/static/css/navbar.css}">
+</head>
+<body>
+<div th:replace="~{components/navbar::navbar}"></div>
+
+<div class="about-container">
+    <h1 style="text-align: center;">About Us</h1>
+    <div class="c1">
+        <p style="font-size: 20px;">Welcome to <strong>E-Book Store</strong>, your go-to destination for a world of digital reading! We are passionate about bringing knowledge, stories, and inspiration right to your fingertips. Whether you are a book enthusiast, a student, or a professional, our diverse collection of eBooks caters to all interests and needs.</p>
+
+        <h2>Our Mission</h2>
+        <p>At <strong>E-Book Store</strong>, our mission is to make reading accessible, convenient, and enjoyable for everyone. We strive to provide a seamless digital reading experience by offering a vast selection of high-quality eBooks across various genres, from fiction and non-fiction to academic and self-improvement titles.</p>
+
+        <h2>Why Choose Us?</h2>
+        <ul>
+            <li><strong>Extensive Library</strong>: Thousands of eBooks across different genres and categories.</li>
+            <li><strong>User-Friendly Platform</strong>: Easy browsing, quick downloads, and seamless reading.</li>
+            <li><strong>Affordable Prices</strong>: Competitive pricing with regular discounts and offers.</li>
+            <li><strong>Instant Access</strong>: Download and start reading your favorite books anytime, anywhere.</li>
+        </ul>
+        <h2>Join Our Community</h2>
+        <p>Become a part of our growing community of book lovers! Subscribe to our newsletter for the latest releases, exclusive deals, and personalized recommendations.</p>
+        <p>Thank you for choosing <strong>E-Book Store</strong>. Happy reading!</p>
+    </div>
+</div>
+
+<div th:replace="components/navbar:: footer"></div>
+</body>
+</html>

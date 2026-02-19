@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+<!--  <link th:replace="components/bootstrap:: bootstrap-css"/>-->
+<!--  <link th:replace="components/bootstrap:: font"/>-->
+</head>
+<body>
+<div >
+  <h1>Login Successfully</h1>
+  <ul th:object="${user}">
+    <li th:text="*{name}"></li>
+    <li th:text="*{email}"></li>
+    <li th:text="*{password}"></li>
+  </ul>
+</div>
+</body>
+</html>

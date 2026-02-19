@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Event</title>
+<!--    <link th:replace="components/bootstrap:: bootstrap-css"/>-->
+<!--    <link th:replace="components/bootstrap:: font"/>-->
+    <link rel="stylesheet" th:href="@{/static/css/navbar.css}">
+</head>
+<body>
+<div th:replace="components/navbar::navbar"></div>
+
+<div>
+    <h1>Upcoming Events</h1>
+    <p>Join us for exciting events, book launches, and author meetups!</p>
+
+    <div class="event">
+        <h3>Virtual Book Launch: "The Digital Reader"</h3>
+        <p><strong>Date:</strong> March 25, 2025</p>
+        <p><strong>Time:</strong> 5:00 PM (EST)</p>
+        <p><strong>Description:</strong> Join us for an exclusive virtual launch of "The Digital Reader," featuring a live Q&A with the author.</p>
+    </div>
+
+    <div class="event">
+        <h3>Webinar: "The Future of eBooks"</h3>
+        <p><strong>Date:</strong> April 10, 2025</p>
+        <p><strong>Time:</strong> 7:00 PM (EST)</p>
+        <p><strong>Description:</strong> Explore the evolution of digital books and publishing trends with industry experts.</p>
+    </div>
+
+    <div class="event">
+        <h3>Author Meetup: Jane Doe</h3>
+        <p><strong>Date:</strong> May 5, 2025</p>
+        <p><strong>Time:</strong> 3:00 PM (EST)</p>
+        <p><strong>Description:</strong> Meet bestselling author Jane Doe in an interactive session where she shares insights into her writing process.</p>
+    </div>
+</div>
+
+<div th:replace="components/navbar:: footer"></div>
+
+<!--<script th:replace="components/bootstrap:: bootstarp-script"></script>-->
+</body>
+</html>

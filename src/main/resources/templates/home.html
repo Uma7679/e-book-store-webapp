@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ebook</title>
+<!--    <link th:replace="components/bootstrap:: bootstrap-css"/>-->
+<!--    <link th:replace="components/bootstrap:: font"/>-->
+<!--    <link rel="icon" href="">-->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" th:href="@{/static/css/home.css}">
+    <link rel="stylesheet" th:href="@{/static/css/navbar.css}">
+</head>
+
+<body>
+  <div th:replace="components/navbar::navbar"></div>
+
+  <div class="home-container" style="margin: 0; padding: 0">
+      <div style="justify-content: center; align-items: center; margin: 0;">
+          <p style="text-align: center; margin:0;">
+              <span style="letter-spacing: 0.05em; font-size: 20px">UMA. Publisher</span>
+              <br>
+              <span style="letter-spacing: 0.05em; font-size: 47px;">BESTSELLERS &nbsp;</span>
+          </p>
+          <br>
+      </div>
+
+      <div class="card-container">
+          <div class="card" th:each="book : ${bookBySales}" style="cursor: pointer" >
+              <a th:href="@{|/book/${book.name}|}">
+<!--                  <img th:src="@{/static/images/bookImg/${book.getBookImageName()}.jpeg}" alt="Palm Springs Road" style="width: 100%;"/>-->
+                  <img th:src="@{'/static/images/bookImg/' + ${book.bookImageName} + '.jpeg'}" alt="Book Image" style="width: 100%;" />
+                  <div class="book-detail">
+                      <h4 th:text="${book.author}"><b></b></h4>
+                      <p th:text="${book.name}">Architect & Engineer</p>
+                      <p th:text="${book.price}"></p>
+                      <p th:text="${book.language}"></p>
+                      <p th:text="${book.booktype}"></p>
+                  </div>
+                  <div class="addtocartbutton">
+                      <button>Add to Cart</button>
+                  </div>
+              </a>
+
+          </div>
+
+      </div>
+
+  </div>
+
+  <div th:replace="components/navbar:: footer"></div>
+
+<!--  <script th:replace="components/bootstrap:: bootstarp-script"></script>-->
+</body>
+</html>

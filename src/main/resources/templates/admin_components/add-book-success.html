@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book</title>
+    <link th:replace="components/bootstrap:: font"/>
+</head>
+<body>
+
+<div th:replace="components/navbar::navbar"></div>
+<h1>Book Added successfully</h1>
+<ul th:object="${book}">
+    <li th:text="*{name}"></li>
+    <li th:text="*{author}"></li>
+    <li th:text="*{price}"></li>
+</ul>
+<div th:replace="components/navbar:: footer"></div>
+
+<!--<script th:replace="components/bootstrap:: bootstarp-script"></script>-->
+
+</body>
+</html>

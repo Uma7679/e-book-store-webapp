@@ -1,0 +1,85 @@
+body{
+    margin: 0;
+    padding: 0;
+    /* font-family: georgia, palatino, "book antiqua", "palatino linotype", serif; */
+    font-family: sans-serif;
+}
+
+.topcontainer{
+    margin-left: 310px;
+    margin-right: 310px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* background-color: aquamarine; */
+}
+
+.topcontainer button{
+    background-color: white;
+    border: none;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+
+.outercontainer{
+    margin-left: 310px;
+    margin-right: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 100vh;
+}
+
+.container1{
+    min-height: 100vh;
+}
+
+.container2{
+    min-height: 100vh;
+}
+
+.addButton{
+    border-style: solid;
+}
+
+.addButton button{
+    background-color: white;
+    border: none;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+
+.addCartButton{
+    text-align: center;
+}
+
+.addCartButton button{
+    width: 100%;
+    background-color: #0e345a;
+    color: white;
+    font-size: 16px;
+    border: none;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    margin: 4px 2px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.fonts{
+    background-color: aliceblue;
+}
+
+.fonts a{
+    padding-left: 10px;
+    padding-right: 10px;
+    color: black;
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ebook</title>
+    <link th:fragment="font" rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="nav-container">
+    <nav th:fragment="navbar">
+        <div class="container">
+            <!--            <p sec:authentication="isAuthenticated()"></p>-->
+            <ul>
+                <li style="float:left"><a>Ebook</a></li>
+                <li sec:authorize="isAuthenticated()">
+                    <form th:action="@{/logout}" method="post">
+                        <input type="submit" value="Logout">
+                    </form>
+                </li>
+                <li sec:authorize="isAnonymous()">
+                    <a th:href="@{/admin/sign-up}">Sign Up</a>
+                </li>
+                <li sec:authorize="isAnonymous()">
+                    <a th:href="@{/admin/login}">Login</a>
+                </li>
+                <li sec:authorize="hasRole('Admin')">
+                    <a th:href="@{/admin/add-book}">Add Book</a>
+                </li>
+                <!--                <li><a th:href="@{/admin/sign-up}">Sign Up</a></li>-->
+                <!--                <li><a th:href="@{/admin/login}">Login</a></li>-->
+                <li><a th:href="@{/books}">Books</a></li>
+                <li><a th:href="@{/contact}">Contact</a></li>
+                <li><a th:href="@{/about}">About</a></li>
+                <li><a th:href="@{/event}">Event</a></li>
+                <li><a th:href="@{/}">Bookstore</a></li>
+
+            </ul>
+        </div>
+    </nav>
+
+
+    <footer th:fragment="footer" class="footer">
+        <div class="footer-container">
+
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <div class="logo-box">LOGO</div>
+                    <p>7637 Laurel Dr. King Of Prussia, PA 19406</p>
+                    <p>Use this tool as test data for an automated system or find your next pen</p>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>About Company</h3>
+                <p>But horizontal lines can only be a full pixel high.</p>
+                <a href="#">More Info</a><br>
+                <a href="#">Contact Us</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Help Us</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Service</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Help</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <div class="newsletter">
+                    <input type="text" placeholder="Search here...">
+                    <button>Go</button>
+                </div>
+                <p>That's technology limitation of LCD monitors</p>
+                <div class="social">
+                    <a href="#">Fb</a>
+                    <a href="#">Ig</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+</div>
+</body>
+</html>

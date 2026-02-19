@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link th:replace="components/bootstrap:: font"/>
+    <link rel="stylesheet" th:href="@{/static/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/static/css/login.css}">
+</head>
+<body>
+<div th:replace="components/navbar::navbar"></div>
+<!--<div class="login-container">-->
+<!--    <form th:action="@{/login}" method="post">-->
+<!--        <h1 style="text-align: center">Login</h1>-->
+<!--        <div class="login-c1">-->
+<!--            <label for="usernameInput" style="font-size: 20px;">Username</label>-->
+<!--            <input type="text" id="usernameInput" name="username">-->
+<!--        </div>-->
+<!--        <div class="login-c1">-->
+<!--            <label for="exampleInputPassword1" style="font-size: 20px;">Password</label>-->
+<!--            <input type="password" id="exampleInputPassword1" name="password">-->
+<!--        </div>-->
+
+<!--        <a class="nav-link" th:href="@{/admin/sign-up}" style="font-size: 20px; color: black">New User! Sign Up</a>-->
+<!--        <button type="submit" style="font-size: 20px;">Submit</button>-->
+<!--    </form>-->
+<!--</div>-->
+
+<div class="login-container">
+    <div class="login_form">
+        <form th:action="@{/login}" method="post">
+            <h3>Log in with</h3>
+            <div class="login_option">
+                <div class="option">
+                    <a href="#">
+                        <img src="" alt="Google"/>
+                        <span>Google</span>
+                    </a>
+                </div>
+                <div class="option">
+                    <a href="#">
+                        <img src="" alt="Apple"/>
+                        <span>Apple</span>
+                    </a>
+                </div>
+            </div>
+            <p class="separator">
+                <span>or</span>
+            </p>
+            <div class="input_box">
+                <label for="usernameInput">Username</label>
+                <input type="text" id="usernameInput" placeholder="Enter Username" name="username" required/>
+            </div>
+            <div class="input_box">
+                <div class="password_title">
+                    <label for="exampleInputPassword1">Password</label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+                <input type="password" id="exampleInputPassword1" placeholder="Enter your password" name="password" required/>
+            </div>
+            <button type="submit">Log In</button>
+            <p class="sign_up">Don't have an account? <a th:href="@{/admin/sign-up}">Sign up</a></p>
+        </form>
+    </div>
+</div>
+
+<div th:replace="components/navbar:: footer"></div>
+
+<!--<script th:replace="components/bootstrap:: bootstarp-script"></script>-->
+</body>
+</html>

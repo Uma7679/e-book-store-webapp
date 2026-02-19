@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact</title>
+        <link th:replace="~{components/bootstrap:: font}"/>
+    <link rel="stylesheet" th:href="@{/static/css/contact.css}">
+    <link rel="stylesheet" th:href="@{/static/css/navbar.css}">
+</head>
+<body>
+<div th:replace="~{components/navbar::navbar}"></div>
+
+<div class="contact-container">
+    <p>For More Info <br> <span>CONTACT US</span></p>
+    <div class="container-c1">
+        <div class="container-c2">
+            <div class="stores">
+                <div>
+                    <p style="font-size: 20px;">Store 1</p>
+                </div>
+                <div>
+                    <p style="font-size: 20px;">Store 2</p>
+                </div>
+                <div>
+                    <p style="font-size: 20px;">Customer Service</p>
+                </div>
+                <div>
+                    <p>Address<br>500 Terry Francine St.<br>SF, CA 94158</p>
+                </div>
+                <div>
+                    <p>Address<br>500 Terry Francine St.<br>SF, CA 94158</p>
+                </div>
+                <div>
+                    <p>Tel<br>1-800-000-0000</p>
+                </div>
+                <div>
+                    <p>Tel<br>123-456-7890</p>
+                </div>
+                <div>
+                    <p>Tel<br>123-456-7890</p>
+                </div>
+                <div>
+                    <p>Email<br>uk24012004@gmail.com</p>
+                </div>
+                <div>
+                    <p>Email<br>uk24012004@gmail.com</p>
+                </div>
+                <div>
+                    <p>Email<br>uk24012004@gmail.com</p>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1.5em;">
+                    <a data-mdb-ripple-init class="btn btn-outline btn-floating m-1" href="#!" role="button"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a data-mdb-ripple-init class="btn btn-outline btn-floating m-1" href="#!" role="button"><i
+                            class="fab fa-twitter"></i></a>
+                    <a data-mdb-ripple-init class="btn btn-outline btn-floating m-1" href="#!" role="button"><i
+                            class="fab fa-instagram"></i></a>
+                    <a data-mdb-ripple-init class="btn btn-outline btn-floating m-1" href="#!" role="button"><i
+                            class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <form>
+                <label>First Name*</label><br>
+                <input type="text"/>
+                <label>Last Name*</label><br>
+                <input type="text"/>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{components/navbar::footer}"></div>
+
+<!--<script th:replace="components/bootstrap:: bootstarp-script"></script>-->
+</body>
+</html>

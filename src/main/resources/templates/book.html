@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <link th:fragment="font" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" th:href="@{/static/css/book.css}">
+  <link rel="stylesheet" th:href="@{/static/css/navbar.css}">
+</head>
+<body>
+<div th:replace="components/navbar::navbar"></div>
+
+<div class="outercontainer">
+  <div class="container1">
+<!--    <img th:src="@{/static/images/book1im.jpeg}" alt="bookImg" style="width: 500px; height: 500px; object-fit: cover; object-position: 50% 50%;"/>-->
+    <img th:src="@{'/static/images/bookImg/' + ${book.bookImageName} + '.jpeg'}" alt="bookImg" style="width: 500px; height: 500px; object-fit: cover; object-position: 50% 50%;"/>
+<!--    <img th:src="@{'/static/images/bookImg/' + ${book.bookImageName} + '.jpeg'}" alt="Book Image" style="width: 100%;" />-->
+    <p style="padding-top: 45px;">I'm a product detail. I'm a great place to add more information about your product such as sizing, material, care and cleaning instructions. This is also a great space to write what makes this product special and how your customers can benefit from this item.</p>
+  </div>
+  <div class="container2">
+    <p style="font-size: 26px; margin-top: 0;" th:text="${book.name}"></p>
+    <p style="font-size: 26px; margin-top: 0;" th:text="${book.author}"></p>
+
+    <p style="font-size: 20px;" th:text="${book.price}"></p>
+    <p style="font-size: 14px;">Quantity</p>
+    <div class="addButton">
+      <button>-</button>
+      <button>1</button>
+      <button>+</button>
+    </div>
+    <br>
+    <div class="addCartButton">
+      <button>Add to Cart</button>
+    </div>
+    <p style="font-size: 16px; padding-top: 1.4em; padding-bottom: 1.4em;">PRODUCT INFO</p>
+    <p>I'm a product detail. I'm a great place to add more information about your product such as sizing, material, care and cleaning instructions. This is also a great space to write what makes this product special and how your customers can benefit from this item.</p>
+    <hr>
+    <p style="font-size: 16px; padding-top: 1.4em; padding-bottom: 1.4em;">RETURN AND REFUND POLICY</p>
+    <!-- <p>I’m a Return and Refund policy. I’m a great place to let your customers know what to do in case they are dissatisfied with their purchase. Having a straightforward refund or exchange policy is a great way to build trust and reassure your customers that they can buy with confidence.</p> -->
+    <hr>
+    <p style="font-size: 16px; padding-top: 1.4em;  padding-bottom: 1.4em;">SHIPPING INFO</p>
+    <!-- <p>I'm a shipping policy. I'm a great place to add more information about your shipping methods, packaging and cost. Providing straightforward information about your shipping policy is a great way to build trust and reassure your customers that they can buy from you with confidence.</p> -->
+    <section class="fonts" style="text-align: center;">
+      <a href="#!" role="button"><i class="fab fa-facebook-f"></i></a>
+      <a href="#!" role="button"><i class="fab fa-twitter"></i></a>
+      <a href="#!" role="button"><i class="fab fa-google"></i></a>
+      <a href="#!" role="button"><i class="fab fa-instagram"></i></a>
+      <a href="#!" role="button"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#!" role="button"><i class="fab fa-github"></i></a>
+    </section>
+
+  </div>
+</div>
+
+<div th:replace="components/navbar::footer"></div>
+<!--<script th:replace="~{components/bootstrap::bootstarp-script}"></script>-->
+</body>
+</html>

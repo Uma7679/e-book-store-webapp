@@ -1,0 +1,44 @@
+.contact-container p{
+    color: #0e345a;
+    text-align: center;
+    font-family: georgia, palatino, "book antiqua", "palatino linotype", serif;
+    font-size: 20px;
+    margin: 50px;
+}
+
+.contact-container p span{
+    font-size: 47px;
+    font-weight: bold;
+}
+.container-c1{
+    margin: 0;
+    padding: 0;
+    font-family: georgia, palatino, "book antiqua", "palatino linotype", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #0e345a;
+    min-height: 100vh;
+}
+
+.container-c2{
+    border-style: solid;
+    border-width: 15px;
+    /* min-height: 80vh; */
+    /* width: 64%; */
+}
+
+.stores{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.stores p{
+    text-align: center;
+    font-size: 16px;
+}
+
+.stores div{
+    background-color: aliceblue;
+    border-style: dashed;
+}

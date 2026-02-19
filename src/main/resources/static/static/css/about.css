@@ -1,0 +1,15 @@
+.about-container{
+    font-family: sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+.c1 {
+    background-image: url("../images/aboutImg1.jpeg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    padding: 50px;
+    color: wheat;
+}
+
